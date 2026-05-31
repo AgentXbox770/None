@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common</title>
+    <link rel="icon" type="image/x-icon" href="logo.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+    background-color: #202124; /* Dark gray background */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 2013 Chrome Tab Bar Container - DARK THEME */
+.tab-bar {
+    background: linear-gradient(to bottom, #2d2d30 0%, #1e1e1e 100%);
+    display: flex;
+    align-items: flex-end;
+    padding-top: 6px;
+    padding-left: 8px;
+    user-select: none;
+    border-bottom: 1px solid #121212;
+    height: 34px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.tabs-container {
+    display: flex;
+    align-items: flex-end;
+    gap: -15px; 
+    padding-right: 15px;
+}
+
+/* 2013 Trapezoid Tab Design - DARK THEME */
+.tab {
+    position: relative;
+    color: #aaaaaa;
+    height: 28px;
+    min-width: 140px;
+    max-width: 180px;
+    cursor: pointer;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    padding: 0 25px 0 30px;
+    margin-right: -12px;
+    z-index: 1;
+}
+
+/* Background shapes for angled sides - DARK THEME */
+.tab::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, #3a3a3d 0%, #2e2e31 100%);
+    border: 1px solid #252526;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    transform: perspective(100px) rotateX(30deg);
+    transform-origin: bottom;
+    z-index: -1;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.tab:hover::before {
+    background: linear-gradient(to bottom, #464649 0%, #38383b 100%);
+    color: #eeeeee;
+}
+
+/* Active Tab - Seamlessly blends with the dark navigation bar */
+.tab.active {
+    z-index: 5;
+    color: #ffffff;
+}
+
+.tab.active::before {
+    background: linear-gradient(to bottom, #35363a 0%, #35363a 100%) !important;
+    border-color: #28292c;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Tab Internals */
+.tab-icon {
+    position: absolute;
+    left: 12px;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tab-icon img {
+    width: 14px;
+    height: 14px;
+    display: block;
+}
+
+.tab-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.close-tab {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    width: 13px;
+    height: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: #888888;
+    border-radius: 2px;
+}
+
+.close-tab:hover {
+    background-color: #c43c3c;
+    color: white;
+}
+
+/* 2013 Plus Button - DARK THEME */
+.add-tab-btn {
+    background: linear-gradient(to bottom, #3a3a3d 0%, #252526 100%);
+    border: 1px solid #252526;
+    color: #aaaaaa;
+    transform: perspective(40px) rotateX(20deg) skewX(20deg);
+    width: 26px;
+    height: 18px;
+    margin-left: 15px;
+    margin-bottom: 3px;
+    border-radius: 2px 3px 0 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 1px 1px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+.add-tab-btn i {
+    transform: skewX(-20deg) rotateX(-20deg);
+    font-size: 10px;
+}
+
+.add-tab-btn:hover {
+    background: linear-gradient(to bottom, #464649 0%, #2d2d30 100%);
+    border-color: #1e1e1e;
+    color: #ffffff;
+}
+
+/* 2013 Chrome Navigation Toolbar - DARK THEME */
+.nav-bar {
+    background: #35363a;
+    padding: 4px 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 1px solid #28292c;
+}
+
+/* Vintage Navigation Buttons - DARK THEME */
+.nav-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: #e8eaed;
+    font-size: 13px;
+    width: 28px;
+    height: 28px;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.nav-btn:active:not(:disabled) {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.nav-btn:disabled {
+    color: #5f6368;
+    cursor: not-allowed;
+}
+
+/* Omnibox / Search Bar - DARK THEME */
+.search-bar-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    margin-left: 4px;
+}
+
+.search-bar {
+    width: 100%;
+    background-color: #202124;
+    border: 1px solid #202124;
+    color: #ffffff;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 13px;
+    outline: none;
+    height: 26px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.search-bar:focus {
+    border-color: #1a73e8;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.3), 0 0 4px rgba(26,115,232,0.4);
+}
+
+/* View Content Area */
+.content-area {
+    flex-grow: 1;
+    background-color: #ffffff;
+    position: relative;
+}
+
+.tab-content {
+    display: none;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background-color: #ffffff;
+}
+    </style>
+</head>
+<body>
+
+    <div class="tab-bar">
+        <div class="tabs-container" id="tabsContainer">
+            </div>
+        <button class="add-tab-btn" id="addTabBtn" title="New tab">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+
+    <div class="nav-bar">
+        <button class="nav-btn" id="undoBtn" title="Click to go back" disabled><i class="fas fa-arrow-left"></i></button>
+        <button class="nav-btn" id="redoBtn" title="Click to go forward" disabled><i class="fas fa-arrow-right"></i></button>
+        <button class="nav-btn" id="reloadBtn" title="Reload this page"><i class="fas fa-redo"></i></button>
+        <button class="nav-btn" id="homeBtn" title="Open home page"><i class="fas fa-home"></i></button>
+        
+        <div class="search-bar-container">
+            <input type="text" class="search-bar" id="searchBar" placeholder="Type a URL or search">
+        </div>
+    </div>
+
+    <div class="content-area" id="contentArea">
+        </div>
+
+    <script>
+        // State Management
+        let tabs = [];
+        let activeTabId = null;
+        const defaultUrl = "https://www.google.com/search?igu=1";
+
+        // DOM Elements
+        const tabsContainer = document.getElementById('tabsContainer');
+        const contentArea = document.getElementById('contentArea');
+        const addTabBtn = document.getElementById('addTabBtn');
+        const searchBar = document.getElementById('searchBar');
+        
+        // Nav Buttons
+        const undoBtn = document.getElementById('undoBtn');
+        const redoBtn = document.getElementById('redoBtn');
+        const reloadBtn = document.getElementById('reloadBtn');
+        const homeBtn = document.getElementById('homeBtn');
+
+        function generateId() {
+            return 'tab_' + Math.random().toString(36).substr(2, 9);
+        }
+
+function getDomainInfo(input) {
+    let clean = input.trim();
+    if (!clean.includes('.') || clean.includes(' ')) {
+        return {
+            // Updated to Google Search
+            url: `https://www.google.com/search?igu=1&q=${encodeURIComponent(input)}`,
+            display: "Google Search",
+            domain: "google.com"
+        };
+    }
+    
+    let url = clean;
+    if (!/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+    }
+    
+    try {
+        const parsed = new URL(url);
+        return {
+            url: parsed.href,
+            display: parsed.hostname.replace('www.', ''),
+            domain: parsed.hostname
+        };
+    } catch (e) {
+        return {
+            // Updated to Google Search
+            url: `https://www.google.com/search?igu=1&q=${encodeURIComponent(input)}`,
+            display: "Google Search",
+            domain: "google.com"
+        };
+    }
+}
+
+        function updateTabIconMarkup(containerElement, domain) {
+            const iconUrl = `https://icons.duckduckgo.com/ip3/${domain}.ico`;
+            const img = document.createElement('img');
+            img.src = iconUrl;
+            img.alt = '🌐';
+            img.onerror = function() {
+                containerElement.innerHTML = '<i class="fas fa-globe" style="font-size:12px; color:#555;"></i>';
+            };
+            containerElement.innerHTML = '';
+            containerElement.appendChild(img);
+        }
+
+        function createTab(urlStr = defaultUrl) {
+            const id = generateId();
+            const info = getDomainInfo(urlStr);
+
+            const tabObj = {
+                id: id,
+                url: info.url,
+                display: info.display,
+                domain: info.domain,
+                history: [info.url],
+                historyIndex: 0
+            };
+
+            tabs.push(tabObj);
+            renderTabElement(tabObj);
+            renderContentElement(tabObj);
+            switchTab(id);
+        }
+
+        function renderTabElement(tabObj) {
+            const tab = document.createElement('div');
+            tab.className = 'tab';
+            tab.id = `el_${tabObj.id}`;
+            tab.setAttribute('data-id', tabObj.id);
+
+            const iconDiv = document.createElement('div');
+            iconDiv.className = 'tab-icon';
+            updateTabIconMarkup(iconDiv, tabObj.domain);
+
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'tab-title';
+            titleDiv.textContent = tabObj.display;
+
+            const closeDiv = document.createElement('div');
+            closeDiv.className = 'close-tab';
+            closeDiv.innerHTML = '<i class="fas fa-times"></i>';
+
+            tab.appendChild(iconDiv);
+            tab.appendChild(titleDiv);
+            tab.appendChild(closeDiv);
+
+            tab.addEventListener('click', (e) => {
+                if (e.target.closest('.close-tab')) {
+                    e.stopPropagation();
+                    closeTab(tabObj.id);
+                } else {
+                    switchTab(tabObj.id);
+                }
+            });
+
+            tabsContainer.appendChild(tab);
+        }
+
+        function renderContentElement(tabObj) {
+            const content = document.createElement('div');
+            content.className = 'tab-content';
+            content.id = `content_${tabObj.id}`;
+            
+            const iframe = document.createElement('iframe');
+            iframe.src = tabObj.url;
+            iframe.title = tabObj.display;
+            iframe.sandbox = "allow-scripts allow-same-origin allow-forms allow-popups";
+            
+            content.appendChild(iframe);
+            contentArea.appendChild(content);
+        }
+
+        function switchTab(id) {
+            activeTabId = id;
+            
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            const activeTabEl = document.getElementById(`el_${id}`);
+            if (activeTabEl) activeTabEl.classList.add('active');
+
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            const activeContentEl = document.getElementById(`content_${id}`);
+            if (activeContentEl) activeContentEl.classList.add('active');
+
+            const currentTab = tabs.find(t => t.id === id);
+            if (currentTab) {
+                searchBar.value = currentTab.url;
+                updateNavButtons(currentTab);
+            }
+        }
+
+        function closeTab(id) {
+            const index = tabs.findIndex(t => t.id === id);
+            if (index === -1) return;
+
+            document.getElementById(`el_${id}`).remove();
+            document.getElementById(`content_${id}`).remove();
+
+            tabs.splice(index, 1);
+
+            if (activeTabId === id) {
+                if (tabs.length > 0) {
+                    const nextActiveIndex = index === 0 ? 0 : index - 1;
+                    switchTab(tabs[nextActiveIndex].id);
+                } else {
+                    activeTabId = null;
+                    searchBar.value = '';
+                    undoBtn.disabled = true;
+                    redoBtn.disabled = true;
+                    createTab();
+                }
+            }
+        }
+
+        function navigateActiveTab(inputString) {
+            if (!activeTabId) return;
+            const currentTab = tabs.find(t => t.id === activeTabId);
+            if (!currentTab) return;
+
+            const info = getDomainInfo(inputString);
+
+            if (currentTab.historyIndex < currentTab.history.length - 1) {
+                currentTab.history = currentTab.history.slice(0, currentTab.historyIndex + 1);
+            }
+
+            currentTab.url = info.url;
+            currentTab.display = info.display;
+            currentTab.domain = info.domain;
+            currentTab.history.push(info.url);
+            currentTab.historyIndex++;
+
+            searchBar.value = info.url;
+            
+            const tabEl = document.getElementById(`el_${currentTab.id}`);
+            if (tabEl) {
+                tabEl.querySelector('.tab-title').textContent = info.display;
+                updateTabIconMarkup(tabEl.querySelector('.tab-icon'), info.domain);
+            }
+
+            const contentEl = document.getElementById(`content_${currentTab.id}`);
+            if (contentEl) {
+                const iframe = contentEl.querySelector('iframe');
+                if (iframe) iframe.src = info.url;
+            }
+
+            updateNavButtons(currentTab);
+        }
+
+        function updateNavButtons(tabObj) {
+            undoBtn.disabled = tabObj.historyIndex <= 0;
+            redoBtn.disabled = tabObj.historyIndex >= tabObj.history.length - 1;
+        }
+
+        /* --- UI Controller Event Listeners --- */
+
+        addTabBtn.addEventListener('click', () => createTab());
+
+        searchBar.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                navigateActiveTab(searchBar.value);
+                searchBar.blur();
+            }
+        });
+
+        searchBar.addEventListener('focus', () => searchBar.select());
+
+        undoBtn.addEventListener('click', () => {
+            if (!activeTabId) return;
+            const currentTab = tabs.find(t => t.id === activeTabId);
+            if (currentTab && currentTab.historyIndex > 0) {
+                currentTab.historyIndex--;
+                const historicalUrl = currentTab.history[currentTab.historyIndex];
+                
+                const info = getDomainInfo(historicalUrl);
+                currentTab.url = info.url;
+                currentTab.display = info.display;
+                currentTab.domain = info.domain;
+                
+                searchBar.value = info.url;
+                document.getElementById(`el_${currentTab.id}`).querySelector('.tab-title').textContent = info.display;
+                updateTabIconMarkup(document.getElementById(`el_${currentTab.id}`).querySelector('.tab-icon'), info.domain);
+                
+                const iframe = document.getElementById(`content_${currentTab.id}`).querySelector('iframe');
+                if (iframe) iframe.src = info.url;
+                
+                updateNavButtons(currentTab);
+            }
+        });
+
+        redoBtn.addEventListener('click', () => {
+            if (!activeTabId) return;
+            const currentTab = tabs.find(t => t.id === activeTabId);
+            if (currentTab && currentTab.historyIndex < currentTab.history.length - 1) {
+                currentTab.historyIndex++;
+                const historicalUrl = currentTab.history[currentTab.historyIndex];
+                
+                const info = getDomainInfo(historicalUrl);
+                currentTab.url = info.url;
+                currentTab.display = info.display;
+                currentTab.domain = info.domain;
+                
+                searchBar.value = info.url;
+                document.getElementById(`el_${currentTab.id}`).querySelector('.tab-title').textContent = info.display;
+                updateTabIconMarkup(document.getElementById(`el_${currentTab.id}`).querySelector('.tab-icon'), info.domain);
+                
+                const iframe = document.getElementById(`content_${currentTab.id}`).querySelector('iframe');
+                if (iframe) iframe.src = info.url;
+                
+                updateNavButtons(currentTab);
+            }
+        });
+
+        reloadBtn.addEventListener('click', () => {
+            if (!activeTabId) return;
+            const contentEl = document.getElementById(`content_${activeTabId}`);
+            if (contentEl) {
+                const iframe = contentEl.querySelector('iframe');
+                if (iframe) {
+                    const originalSrc = iframe.src;
+                    iframe.src = ''; 
+                    iframe.src = originalSrc;
+                }
+            }
+        });
+
+        homeBtn.addEventListener('click', () => {
+            navigateActiveTab(defaultUrl);
+        });
+
+        // Initial setup 
+        createTab();
+    </script>
+</body>
+</html>
+How do i put black theme on top bar
